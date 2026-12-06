@@ -10,7 +10,7 @@ I recently completed an M.S. in Computer Engineering at NYU. My work spans distr
 
 | Project | What I built | Evidence |
 | --- | --- | --- |
-| [ReconcileOps](https://github.com/nikhildinesharora/reconcile-ops) | Java/Spring Boot APIs and a React/TypeScript review workbench comparing internal payment records, simulated processor events, and bank CSV receipts. Durable inbox, replay-conflict detection, partial refunds, explicit fees, and audit evidence. | **72 backend tests**; H2 and PostgreSQL CI passed; **1,248 seeded synthetic batch cases**. [Case study](https://nikhildinesharora.github.io/#reconcile-ops) |
+| [ReconcileOps](https://github.com/nikhildinesharora/reconcile-ops) | Java/Spring Boot APIs and a React/TypeScript review workbench comparing internal payment records, simulated processor events, and bank CSV receipts. Persistent inbox, replay-conflict detection, partial refunds, explicit fees, and audit evidence. | **82 ordinary backend checks**; **2 application-restart scenarios on file H2 and PostgreSQL**; **1,248 seeded synthetic batch cases**. [Passing CI](https://github.com/nikhildinesharora/reconcile-ops/actions/runs/47682449106) / [Case study](https://nikhildinesharora.github.io/#reconcile-ops) |
 | [Distributed ML Training](https://github.com/nikhildinesharora/Distributed_AI_Training) | Cross-platform leader/worker training with registration, heartbeats, reconnection, benchmark-weighted sharding, and synchronized PyTorch Distributed execution. | macOS/Windows; MNIST federated averaging and CIFAR-10 all-reduce. Worker loss during a synchronized run requires a restart. |
 | [GPU-Efficient BERT Fine-Tuning](https://github.com/nikhildinesharora/BERT-FineTuning-SQuAD-CUDA) | Controlled SQuAD v2 experiments across SDPA, `torch.compile`, dynamic padding, LoRA, BitFit, layer freezing, 8-bit AdamW, and checkpointing. | Dynamic padding: **43.9 to 51.6 samples/s; F1 76.6 to 77.2**. Separate memory trials: **20-32% less VRAM vs. SDPA/compile**, with speed/quality costs documented. |
 | [Net-RAG](https://github.com/nikhildinesharora/Net-RAG) | Open-set intrusion detection with calibrated classifiers, Chroma retrieval, reranking, and evidence-grounded local LLM explanations. | Held-out-family recall: **1.6% to 68.8%**, with **25.7% false-unknown rate on known malicious flows**. Detection metrics, not LLM answer-quality scores. |
@@ -20,6 +20,8 @@ I recently completed an M.S. in Computer Engineering at NYU. My work spans distr
 | [Embedded Sentry](https://github.com/nikhildinesharora/Embedded-Sentry) | Gesture-based access control on an STM32F429I using gyroscope input, a touchscreen interface, multithreaded sensor handling, and LED feedback. | Mbed/PlatformIO implementation and hardware demo |
 
 ReconcileOps is a **working local prototype with synthetic data**, not a deployed financial service. Its separately reported million-payment benchmark measures the in-memory engine, not end-to-end throughput. No live bank connection, connected LLM, or customer deployment is claimed.
+
+The [restart tests](https://github.com/nikhildinesharora/reconcile-ops/blob/main/docs/process-recovery.md) exposed lost acknowledged events under local H2 delayed writes. Fixed the setting and checked that stored evidence and balances survive application force-kill and replay. This does not test database crashes or power loss.
 
 ## Tools I use
 
